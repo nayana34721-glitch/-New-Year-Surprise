@@ -195,6 +195,17 @@ akshata: "Wishing you joy, success and happiness!",
 ananya: "Have a wonderful and magical new year!",
 raju: "May 2027 bring you endless happiness!"
 };
+  // Name code
+
+// Wishes code
+
+function speakName(name) {
+  let voice = new SpeechSynthesisUtterance(
+    "Happy New Year, " + name + "!"
+  );
+  voice.lang = "en-IN";
+  window.speechSynthesis.speak(voice);
+}
 
 let selected = "";
 
@@ -232,9 +243,20 @@ function openGift() {
     wishes[selected];
 
   document.getElementById("music").play()
-    .catch(() => {});
+  .catch(() => {});
 
-  celebrate();
+let voice = new SpeechSynthesisUtterance(
+  "Happy New Year, " + selected + "!"
+);
+voice.lang = "en-IN";
+voice.rate = 0.85;
+voice.pitch = 1.2;
+
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(voice);
+
+celebrate();
+  
 }
 
 function celebrate() {
