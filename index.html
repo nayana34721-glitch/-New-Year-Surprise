@@ -242,8 +242,7 @@ function openGift() {
   document.getElementById("wish").textContent =
     wishes[selected];
 
-  document.getElementById("music").play()
-  .catch(() => {});
+  
 
 let voice = new SpeechSynthesisUtterance(
   "Happy New Year, " + selected + "!"
